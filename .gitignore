@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+*.bak
+*.zip
+screenshots/
+shot.png
+image.png
+tests/_atlas_check.js
+.DS_Store
+Thumbs.db
