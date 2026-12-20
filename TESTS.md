@@ -1,20 +1,19 @@
-# TESTS.md — Full 101-Flow Atlas + Interview Grill Mode Verification
+# TESTS.md — Full 114-Flow Atlas Verification Report
 
 **Date:** 2026-12-20  
-**Build output:** `index.html` (`716,476 bytes` / `699.7 KB` — limit 6 MB)  
+**Build output:** `index.html` (`746,238 bytes` / `728.7 KB` — limit 6 MB)  
 **Runtime dependencies:** None (100% single-file, offline)
 
 ## 1. Build Syntax Gate (`build.py`)
-- **PASS** — `node --check` passed on combined `src/atlas/*.js` bundle (11 modules including `grill.js`).
+- **PASS** — `node --check` passed on combined `src/atlas/*.js` bundle (12 modules).
 
 ## 2. Schema Lint & Independent Numerical Unit Tests (`tests/lint_and_unit.mjs`)
-- **3,122 passed, 0 failed**
-  - All **84 live visual flow lessons** pass strict visual-only lint (title ≤ 5 words, actor ≤ 3 words, HOW/WHY ≤ 8 words, valid `ATLAS_ICONS` & `LEGEND` colors, resolved `needs`/`next` cross-links, ≥ 1 `whatIf`/`worked`, ≥ 1 visual quiz).
+- **3,551 passed, 0 failed**
+  - All **97 live visual flow lessons** pass strict visual-only lint (title ≤ 5 words, actor ≤ 3 words, HOW/WHY ≤ 8 words, valid `ATLAS_ICONS` & `LEGEND` colors, resolved `needs`/`next` cross-links, ≥ 1 `whatIf`/`worked`, ≥ 1 visual quiz).
   - **0 dead-end / planned leaf nodes** remain in `MINDMAP`.
+  - All **8 patterns** in `PATTERN_MAP_70` resolve to live clickable lessons.
   - Numerical checks passed: CRC, Bit Stuffing, Stop-and-Wait efficiency, GBN/SR window bounds, IPv4 Subnetting, Bellman-Ford convergence & poison reverse, backward-scrub purity, and `WHICH_DB_MATRIX`.
 
-## 3. New Study & Interview Upgrades
-- **Interview Grill Mode (`Grill` button in every lesson):** 3-layer-deep follow-ups tailored per domain (`Scale 10×`, `Failure / DR`, `Trade-offs / Gotchas`) with `Reveal Strong Answer` toggles.
-- **Mastery Progress HUD:** live `X/84 mastered · Y seen` pill + gradient progress bar in the Atlas bar.
-- **`Next Unstudied →` button:** jumps straight to the next unvisited or unmastered lesson.
-- **`Next Lesson →` button:** chains directly to the next connected lesson from every lesson footer.
+## 3. Headless Chromium Visual & Regression Verification (`tests/verify_visual.mjs`)
+- **PASS** — **0 console/runtime errors**
+- Verified `new_pattern_map_1280.png`, `new_job_scheduler_1280.png`, `atlas_desktop_1280.png`, `grill_mode_1280.png`, and mobile `390×844` views.

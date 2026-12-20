@@ -9264,7 +9264,16 @@ function updateNodeOption(componentKey, selectedOption) {
               { id: "t-url", label: "URL Shortener", icon: "globe", level: 2, lessonId: "t-url", tags: ["interview"] },
               { id: "t-chat", label: "WhatsApp Chat", icon: "presence", level: 3, lessonId: "t-chat", tags: ["interview"] },
               { id: "t-uber", label: "Uber Dispatch", icon: "geospatial", level: 4, lessonId: "t-uber", tags: ["interview"] },
-              { id: "t-bms", label: "Ticket Lock", icon: "lock", level: 4, lessonId: "t-bms", tags: ["interview"] }
+              { id: "t-bms", label: "Ticket Lock", icon: "lock", level: 4, lessonId: "t-bms", tags: ["interview"] },
+              { id: "cs.pattern-map", label: "70→8 Patterns", icon: "book", level: 2, lessonId: "cs.pattern-map", tags: ["interview"] },
+              { id: "cs.job-scheduler", label: "Job Scheduler", icon: "clock", level: 4, lessonId: "cs.job-scheduler", tags: ["interview"] },
+              { id: "cs.google-docs", label: "Google Docs", icon: "page", level: 4, lessonId: "cs.google-docs", tags: ["interview"] },
+              { id: "cs.dropbox", label: "Dropbox / Drive", icon: "disk", level: 4, lessonId: "cs.dropbox", tags: ["interview"] },
+              { id: "cs.like-counter", label: "YT Like Counter", icon: "cache", level: 3, lessonId: "cs.like-counter", tags: ["interview"] },
+              { id: "cs.amazon-cart", label: "Cart & Promo", icon: "dlm", level: 3, lessonId: "cs.amazon-cart", tags: ["interview"] },
+              { id: "cs.zomato-delivery", label: "Zomato / Swiggy", icon: "geospatial", level: 4, lessonId: "cs.zomato-delivery", tags: ["interview"] },
+              { id: "cs.rate-limiter", label: "Rate Limiter", icon: "shield", level: 3, lessonId: "cs.rate-limiter", tags: ["interview"] },
+              { id: "cs.netflix-abr", label: "Netflix ABR", icon: "cdn", level: 4, lessonId: "cs.netflix-abr", tags: ["interview"] }
             ]
           }
         ]
@@ -9304,7 +9313,11 @@ function updateNodeOption(componentKey, selectedOption) {
             children: [
               { id: "t-parking", label: "Parking Lot", icon: "server", level: 2, lessonId: "t-parking", tags: ["interview"] },
               { id: "t-elevator", label: "Elevator FSM", icon: "clock", level: 3, lessonId: "t-elevator", tags: ["interview"] },
-              { id: "t-lru", label: "LRU Cache", icon: "ram", level: 3, lessonId: "t-lru", tags: ["interview"] }
+              { id: "t-lru", label: "LRU Cache", icon: "ram", level: 3, lessonId: "t-lru", tags: ["interview"] },
+              { id: "cs.splitwise", label: "Splitwise", icon: "graph", level: 3, lessonId: "cs.splitwise", tags: ["interview"] },
+              { id: "cs.vending-machine", label: "Vending (3 Role)", icon: "switch", level: 3, lessonId: "cs.vending-machine", tags: ["interview"] },
+              { id: "cs.atm-system", label: "ATM at Scale", icon: "lock", level: 3, lessonId: "cs.atm-system", tags: ["interview"] },
+              { id: "cs.concurrent-hashmap", label: "Concurrent Map", icon: "ram", level: 4, lessonId: "cs.concurrent-hashmap", tags: ["interview"] }
             ]
           }
         ]
@@ -12708,6 +12721,310 @@ function updateNodeOption(componentKey, selectedOption) {
 })(typeof window !== "undefined" ? window : globalThis);
 
 
+// === atlas/lessons_case_studies.js ===
+(function (root) {
+  var LESSONS = root.LESSONS || {};
+
+  // Data-driven lookup mapping ~70 classic interview problems to 8 reusable patterns
+  var PATTERN_MAP_70 = [
+    {
+      id: "lock", pattern: "1. Lock + TTL + ACID", color: "#fbbf24", jump: "t-bms",
+      problems: "BookMyShow, RedBus, AirBNB, Conference Room Booking, Amazon Locker, Meeting Scheduler, Meeting Calendar, Flight System, Ticket Oversell"
+    },
+    {
+      id: "fanout", pattern: "2. Fan-out + Timeline + WS", color: "#22d3ee", jump: "t-chat",
+      problems: "Twitter, Facebook Newsfeed, Instagram, Snapchat, WhatsApp, Commenting / Disqus, Quora, ESPN / Cricinfo / Cricbuzz, Live Presence, Subscription Sports Scores"
+    },
+    {
+      id: "counter", pattern: "3. Sharded Counters + Top-K", color: "#fb7185", jump: "cs.like-counter",
+      problems: "YouTube Like/Dislike, Word Ranking System, Promo Code API, Rate Limiter, Leaderboard, Movie Review Aggregator"
+    },
+    {
+      id: "geo", pattern: "4. Geospatial (H3 / Quadtree)", color: "#34d399", jump: "cs.zomato-delivery",
+      problems: "Uber, Zomato / Swiggy / Foodpanda, Last-Mile Peak Delivery, Tinder, Google Maps, Food Sharing App"
+    },
+    {
+      id: "media", pattern: "5. Blob (S3) + CDN + ABR", color: "#38bdf8", jump: "cs.netflix-abr",
+      problems: "Netflix, Spotify, Music Player, Dropbox / Google Drive, Kindle Fire News, Newspaper Subscription, App Store, Offline E-commerce Cache"
+    },
+    {
+      id: "workflow", pattern: "6. Queues + Scheduler + Saga", color: "#c084fc", jump: "cs.job-scheduler",
+      problems: "Job Scheduler (30m/30h), Google Pay, PayPal, Uber Payment, Notification Service, Mail Delivery, Appraisal Workflow, Hackerrank / Codechef, SurveyMonkey, Online Exam (Byju's), Airport Baggage, Flight Display, ATC"
+    },
+    {
+      id: "lld", pattern: "7. OOP / State / Concurrency LLD", color: "#2dd4bf", jump: "cs.vending-machine",
+      problems: "Vending Machine (User/Op/Admin), ATM Machine, Splitwise, Library Management, Automatic Parking, Concurrent HashMap, Distributed LRU, Debugger, Online Chess / Multiplayer Card Game, Gaming Platform"
+    },
+    {
+      id: "realtime", pattern: "8. OT/CRDT + WebRTC + Search", color: "#a78bfa", jump: "cs.google-docs",
+      problems: "Google Docs, Grammarly, Zoom / Google Duo, Google Search, Lookahead Typeahead, Truecaller, Latency Management, Domain Backdooring"
+    }
+  ];
+  root.PATTERN_MAP_70 = PATTERN_MAP_70;
+
+  function mk(cfg) {
+    LESSONS[cfg.id] = {
+      id: cfg.id, branch: cfg.branch, title: cfg.title,
+      level: cfg.level || 3, tags: cfg.tags || ["interview", "case"],
+      needs: cfg.needs || [], next: cfg.next || [],
+      layout: "lr", actors: cfg.actors,
+      statePanel: { type: cfg.stateType || "aws-stack" },
+      steps: cfg.steps,
+      whatIf: cfg.whatIf || [{ id: "fail", label: "Simulate fault" }],
+      quiz: cfg.quiz, eli5: cfg.eli5
+    };
+  }
+
+  // 0. Interactive "70 Problems -> 8 Patterns" Master Cheat Map
+  mk({
+    id: "cs.pattern-map", branch: "system-design/sd-cases", title: "70 Problems → 8 Patterns", level: 2,
+    stateType: "patterns", next: ["cs.job-scheduler", "cs.netflix-abr"],
+    actors: [
+      { id: "P", icon: "book", label: "70 Prompts", x: 105, y: 155, state: "MAP" },
+      { id: "K", icon: "graph", label: "8 Patterns", x: 400, y: 155, state: "REUSE" },
+      { id: "S", icon: "server", label: "Full Design", x: 695, y: 155, state: "COMPOSE" }
+    ],
+    steps: [
+      { n: 1, from: "P", to: "K", kind: "request", packet: { label: "DECODE", fields: [{ n: "READ%", c: "hdr" }, { n: "LOCK?", c: "ctl" }] }, how: "Classify problem into 1–2 core patterns", why: "Beats memorizing 70 isolated diagrams", set: { K: "MATCHED" } },
+      { n: 2, from: "K", to: "S", kind: "response", packet: { label: "COMPOSE", fields: [{ n: "DB", c: "data" }, { n: "CACHE", c: "ack" }, { n: "S3", c: "crc" }] }, how: "Combine right DB, cache, queue, CDN", why: "Click any pattern right to jump", set: { S: "READY" } }
+    ],
+    whatIf: [{ id: "combo", label: "Multi-pattern system" }],
+    quiz: [{ type: "predict", prompt: "BookMyShow, RedBus & AirBNB share which core pattern?", options: ["Lock + TTL + ACID", "CRDT", "WebRTC"], answer: 0 }],
+    eli5: { actors: { P: "70 Recipes", K: "8 Sauces", S: "Dish" }, hows: ["Spot which base sauce fits dish", "Combine two bases to solve any menu"] }
+  });
+
+  // 1. Distributed Job Scheduler
+  mk({
+    id: "cs.job-scheduler", branch: "system-design/sd-cases", title: "Distributed Job Scheduler", level: 4,
+    needs: ["cs.pattern-map"], next: ["cs.google-docs"],
+    actors: [
+      { id: "DB", icon: "database", label: "Jobs DB", x: 100, y: 155, state: "CRON" },
+      { id: "Q", icon: "queue", label: "Short/Long Q", x: 400, y: 155, state: "SPLIT" },
+      { id: "W", icon: "workers", label: "Worker Pool", x: 700, y: 155, state: "HEARTBT" }
+    ],
+    steps: [
+      { n: 1, from: "DB", to: "Q", kind: "request", packet: { label: "DUE JOB", fields: [{ n: "CRON", c: "hdr" }, { n: "LEASE", c: "ctl" }] }, how: "Sharded leader picks due jobs into queue", why: "DB lease stops double execution", set: { Q: "ENQUEUED" } },
+      { n: 2, from: "Q", to: "W", kind: "request", packet: { label: "30m / 30h", fields: [{ n: "SHORT", c: "ack" }, { n: "LONG", c: "crc" }] }, how: "Separate 30m fast and 30h long pools", why: "Long jobs never starve quick tasks", set: { W: "RUNNING" } },
+      { n: 3, from: "W", to: "DB", kind: "response", packet: { label: "HB+SNS", fields: [{ n: "ALIVE", c: "ack" }, { n: "DONE", c: "data" }] }, how: "Heartbeat detects killed jobs; notify user", why: "Auto-retry once missed lease expires", set: { DB: "COMPLETED" } }
+    ],
+    whatIf: [{ id: "workerKill", label: "Worker killed OOM" }],
+    quiz: [{ type: "predict", prompt: "How does scheduler detect a silently crashed worker?", options: ["Missed heartbeat / expired lease", "Wait 30 hours", "DNS timeout"], answer: 0 }],
+    eli5: { actors: { DB: "Planner", Q: "2 Trays", W: "Staff" }, hows: ["Move due chores into work trays", "Split quick errands from all-day jobs", "Check-in pings spot abandoned chores"] }
+  });
+
+  // 2. Google Docs (CRDT/OT)
+  mk({
+    id: "cs.google-docs", branch: "system-design/sd-cases", title: "Google Docs (CRDT/OT)", level: 4,
+    needs: ["cs.job-scheduler"], next: ["cs.dropbox"],
+    actors: [
+      { id: "A", icon: "client", label: "Editor A", x: 100, y: 155, state: "TYPE" },
+      { id: "S", icon: "presence", label: "OT/CRDT Svc", x: 400, y: 155, state: "MERGE" },
+      { id: "B", icon: "client", label: "Editor B+S3", x: 700, y: 155, state: "SYNC" }
+    ],
+    steps: [
+      { n: 1, from: "A", to: "S", kind: "request", packet: { label: "OP", fields: [{ n: "INS", c: "data" }, { n: "POS/ID", c: "ctl" }] }, how: "Send tiny character op over WebSocket", why: "Faster than uploading full document", set: { S: "ORDERED" } },
+      { n: 2, at: "S", kind: "request", packet: { label: "MERGE", fields: [{ n: "CRDT", c: "ack" }, { n: "OT", c: "crc" }] }, how: "Transform or CRDT-merge concurrent edits", why: "Every cursor converges identically", set: { S: "CONVERGED" } },
+      { n: 3, from: "S", to: "B", kind: "response", packet: { label: "SNAP S3", fields: [{ n: "REV", c: "ack" }, { n: "LOG", c: "data" }] }, how: "Broadcast op; compact snapshots to S3", why: "Supports fast reload & version history", set: { B: "MATCHED" } }
+    ],
+    whatIf: [{ id: "offlineEdit", label: "Offline edit reconnects" }],
+    quiz: [{ type: "predict", prompt: "Why prefer CRDT/OT over full-doc overwrite?", options: ["Preserves concurrent edits safely", "Saves TLS", "Skips backups"], answer: 0 }],
+    eli5: { actors: { A: "Writer A", S: "Referee", B: "Writer B" }, hows: ["Send single letter change live", "Blend simultaneous edits without loss", "Save clean snapshot every few minutes"] }
+  });
+
+  // 3. Dropbox / Google Drive
+  mk({
+    id: "cs.dropbox", branch: "system-design/sd-cases", title: "Dropbox / Google Drive", level: 4,
+    needs: ["cs.google-docs"], next: ["cs.like-counter"],
+    actors: [
+      { id: "C", icon: "client", label: "Sync Agent", x: 100, y: 155, state: "CHUNK" },
+      { id: "M", icon: "database", label: "Meta DB", x: 400, y: 155, state: "HASHES" },
+      { id: "S3", icon: "image_storage", label: "S3 Blocks", x: 700, y: 155, state: "DEDUPE" }
+    ],
+    steps: [
+      { n: 1, at: "C", kind: "request", packet: { label: "4MB CHNK", fields: [{ n: "SHA256", c: "crc" }] }, how: "Split file into 4MB hashed blocks", why: "Upload only changed delta blocks", set: { C: "HASHED" } },
+      { n: 2, from: "C", to: "M", kind: "request", packet: { label: "CHECK", fields: [{ n: "DEDUPE", c: "ack" }] }, how: "Check Meta DB for existing block hash", why: "Skip uploading duplicate blocks globally", set: { M: "DELTA ONLY" } },
+      { n: 3, from: "C", to: "S3", kind: "response", packet: { label: "PUT BLK", fields: [{ n: "BYTES", c: "data" }, { n: "NOTIFY", c: "ctl" }] }, how: "Upload missing blocks straight to S3", why: "Notify other devices to pull delta", set: { S3: "SYNCED" } }
+    ],
+    whatIf: [{ id: "conflict", label: "Two-device conflict copy" }],
+    quiz: [{ type: "predict", prompt: "What cuts bandwidth on a 1GB file tiny edit?", options: ["Block-level delta sync", "Zipping twice", "Polling DNS"], answer: 0 }],
+    eli5: { actors: { C: "Scanner", M: "Index", S3: "Warehouse" }, hows: ["Cut huge book into numbered pages", "Check which pages already stored", "Upload only newly edited pages"] }
+  });
+
+  // 4. YouTube Like / Dislike Counter
+  mk({
+    id: "cs.like-counter", branch: "system-design/sd-cases", title: "YouTube Like Counter", level: 3,
+    needs: ["cs.dropbox"], next: ["cs.amazon-cart"], stateType: "kv-hash",
+    actors: [
+      { id: "U", icon: "client", label: "1M Clicks", x: 100, y: 155, state: "LIKE" },
+      { id: "S", icon: "cache", label: "Sharded Cnt", x: 400, y: 155, state: "N SLOTS" },
+      { id: "D", icon: "database", label: "Rollup DB", x: 700, y: 155, state: "TOTAL" }
+    ],
+    steps: [
+      { n: 1, from: "U", to: "S", kind: "request", packet: { label: "INCR", fields: [{ n: "UID", c: "hdr" }, { n: "SHARD", c: "ctl" }] }, how: "Hash user ID across N counter shards", why: "Stops single hot row lock contention", set: { S: "BUFFERED" } },
+      { n: 2, at: "S", kind: "request", packet: { label: "DEDUPE", fields: [{ n: "SET NX", c: "ack" }] }, how: "Record user vote idempotently once", why: "Double-click never counts two likes", set: { S: "UNIQUE" } },
+      { n: 3, from: "S", to: "D", kind: "response", packet: { label: "SUM", fields: [{ n: "BATCH", c: "data" }, { n: "CACHE", c: "ack" }] }, how: "Roll up shard sums every few seconds", why: "Readers serve cached total at 1M QPS", set: { D: "UPDATED" } }
+    ],
+    whatIf: [{ id: "hotKey", label: "Viral video 50k likes/s" }],
+    quiz: [{ type: "predict", prompt: "Why shard a viral video's like counter into N rows?", options: ["Eliminate single-row write lock", "Encrypt likes", "Save DNS"], answer: 0 }],
+    eli5: { actors: { U: "Crowd", S: "10 Jars", D: "Scoreboard" }, hows: ["Drop marbles into 10 side jars", "Check ticket so no double voting", "Add all jars up every 5 seconds"] }
+  });
+
+  // 5. Amazon Cart & Promo Code API
+  mk({
+    id: "cs.amazon-cart", branch: "system-design/sd-cases", title: "Amazon Cart & Promo API", level: 3,
+    needs: ["cs.like-counter"], next: ["cs.zomato-delivery"],
+    actors: [
+      { id: "C", icon: "client", label: "Shopper", x: 100, y: 155, state: "CART" },
+      { id: "R", icon: "cache", label: "Redis+Dynamo", x: 400, y: 155, state: "PROMO" },
+      { id: "P", icon: "dlm", label: "Order Saga", x: 700, y: 155, state: "PAY" }
+    ],
+    steps: [
+      { n: 1, from: "C", to: "R", kind: "request", packet: { label: "ADD ITEM", fields: [{ n: "SKU", c: "data" }, { n: "TTL", c: "ctl" }] }, how: "Write hot cart to Redis and DynamoDB", why: "Fast offline-resilient shopping bag", set: { R: "SAVED" } },
+      { n: 2, at: "R", kind: "request", packet: { label: "COUPON", fields: [{ n: "ATOMIC", c: "crc" }, { n: "LIMIT", c: "err" }] }, how: "Atomic decrement checks promo quota", why: "Prevents over-redeeming limited coupons", set: { R: "VALID" } },
+      { n: 3, from: "R", to: "P", kind: "response", packet: { label: "CHECKOUT", fields: [{ n: "IDEMP", c: "ack" }] }, how: "Run payment & stock saga idempotently", why: "Retry never double-charges shopper", set: { P: "PLACED" } }
+    ],
+    whatIf: [{ id: "promoRace", label: "10k hit last coupon" }],
+    quiz: [{ type: "predict", prompt: "Best way to enforce a 1,000-use promo code limit?", options: ["Atomic conditional decrement", "Read then write in app", "Check in browser"], answer: 0 }],
+    eli5: { actors: { C: "Cart", R: "Coupon Box", P: "Register" }, hows: ["Keep bag ready even during spikes", "Hand out last ticket strictly one-by-one", "Charge card safely with receipt key"] }
+  });
+
+  // 6. Zomato / Swiggy Peak Delivery
+  mk({
+    id: "cs.zomato-delivery", branch: "system-design/sd-cases", title: "Zomato / Swiggy Dispatch", level: 4,
+    needs: ["cs.amazon-cart"], next: ["cs.rate-limiter"],
+    actors: [
+      { id: "U", icon: "client", label: "Order App", x: 100, y: 155, state: "ORDER" },
+      { id: "G", icon: "geospatial", label: "H3+Prep ETA", x: 400, y: 155, state: "BATCH" },
+      { id: "R", icon: "client", label: "Rider Fleet", x: 700, y: 155, state: "TRACK" }
+    ],
+    steps: [
+      { n: 1, from: "U", to: "G", kind: "request", packet: { label: "PLACE", fields: [{ n: "PREP", c: "ctl" }, { n: "HEX", c: "hdr" }] }, how: "Confirm kitchen accept, compute prep ETA", why: "Dispatch rider right as food finishes", set: { G: "ACCEPTED" } },
+      { n: 2, from: "G", to: "R", kind: "request", packet: { label: "ASSIGN", fields: [{ n: "BATCH", c: "data" }, { n: "H3", c: "ack" }] }, how: "Batch nearby orders in peak rain surge", why: "Maximizes deliveries per active rider", set: { R: "EN ROUTE" } },
+      { n: 3, from: "R", to: "U", kind: "response", packet: { label: "LIVE GPS", fields: [{ n: "WS/SSE", c: "ack" }] }, how: "Stream live rider pin via WebSockets", why: "Reduces support calls with clear ETA", set: { U: "TRACKING" } }
+    ],
+    whatIf: [{ id: "rainSurge", label: "Peak dinner surge" }],
+    quiz: [{ type: "predict", prompt: "Why delay rider dispatch by kitchen prep time?", options: ["Avoid riders waiting idle", "Skip GPS", "Lower DNS"], answer: 0 }],
+    eli5: { actors: { U: "Hungry You", G: "Kitchen AI", R: "Rider" }, hows: ["Estimate cooking time before calling bike", "Group two orders on same street", "Show moving bike dot on map"] }
+  });
+
+  // 7. Distributed Rate Limiter
+  mk({
+    id: "cs.rate-limiter", branch: "system-design/sd-cases", title: "Distributed Rate Limiter", level: 3,
+    needs: ["cs.zomato-delivery"], next: ["cs.netflix-abr"],
+    actors: [
+      { id: "C", icon: "client", label: "API Client", x: 100, y: 155, state: "REQ" },
+      { id: "G", icon: "api_gateway", label: "API Gateway", x: 400, y: 155, state: "CHECK" },
+      { id: "R", icon: "cache", label: "Redis Lua", x: 700, y: 155, state: "TOKENS" }
+    ],
+    steps: [
+      { n: 1, from: "C", to: "G", kind: "request", packet: { label: "GET /api", fields: [{ n: "KEY", c: "hdr" }] }, how: "Client hits gateway with API key/IP", why: "Block abuse before reaching app pods", set: { G: "EVAL" } },
+      { n: 2, from: "G", to: "R", kind: "request", packet: { label: "LUA", fields: [{ n: "BUCKET", c: "ctl" }, { n: "ATOMIC", c: "ack" }] }, how: "Redis Lua script updates token bucket", why: "Atomic across many gateway instances", set: { R: "DECR" } },
+      { n: 3, from: "G", to: "C", kind: "failure", drop: true, packet: { label: "429", fields: [{ n: "RETRY", c: "err" }] }, how: "Return 429 Too Many Requests header", why: "Fail-open if Redis briefly unreachable", set: { C: "THROTTLED" } }
+    ],
+    whatIf: [{ id: "redisDown", label: "Limiter Redis down" }],
+    quiz: [{ type: "predict", prompt: "HTTP status code returned when rate limit exceeded?", options: ["429 Too Many Requests", "301 Redirect", "502 Bad Gateway"], answer: 0 }],
+    eli5: { actors: { C: "Visitor", G: "Gate", R: "Coin Jar" }, hows: ["Ask gate to pass through", "Take 1 token atomically from jar", "Tell visitor 'Wait!' when jar empty"] }
+  });
+
+  // 8. Netflix ABR & Search
+  mk({
+    id: "cs.netflix-abr", branch: "system-design/sd-cases", title: "Netflix ABR Streaming", level: 4,
+    needs: ["cs.rate-limiter"], next: ["cs.splitwise"],
+    actors: [
+      { id: "S3", icon: "video_storage", label: "S3 Transcode", x: 100, y: 155, state: "HLS/DASH" },
+      { id: "CF", icon: "cdn", label: "OpenConnect", x: 400, y: 155, state: "EDGE" },
+      { id: "TV", icon: "client", label: "Player ABR", x: 700, y: 155, state: "4K/720p" }
+    ],
+    steps: [
+      { n: 1, at: "S3", kind: "request", packet: { label: "ENCODE", fields: [{ n: "4s SEG", c: "data" }, { n: "DRM", c: "crc" }] }, how: "Slice video into 4s encrypted bitrates", why: "Multiple qualities fit every network", set: { S3: "CHUNKS" } },
+      { n: 2, from: "S3", to: "CF", kind: "request", packet: { label: "PREWARM", fields: [{ n: "POP", c: "ack" }] }, how: "Push hit titles to ISP edge caches", why: "Serves terabits locally with low RTT", set: { CF: "CACHED" } },
+      { n: 3, from: "CF", to: "TV", kind: "response", packet: { label: "PLAY", fields: [{ n: "M3U8", c: "hdr" }, { n: "ABR", c: "ack" }] }, how: "Player swaps 4K↔720p per bandwidth", why: "Smooth zero-buffer playback on Wi-Fi/5G", set: { TV: "STREAMING" } }
+    ],
+    whatIf: [{ id: "bwDrop", label: "Bandwidth drops 70%" }],
+    quiz: [{ type: "predict", prompt: "What does Adaptive Bitrate (HLS/DASH) dynamically adapt?", options: ["Video chunk quality/bitrate", "DNS TTL", "TLS key"], answer: 0 }],
+    eli5: { actors: { S3: "Studio", CF: "Local Shelf", TV: "Screen" }, hows: ["Chop movie into HD and small clips", "Stock popular movies near your street", "Switch crispness smoothly if Wi-Fi dips"] }
+  });
+
+  // 9. Splitwise Debt Simplification
+  mk({
+    id: "cs.splitwise", branch: "lld/lld-problems", title: "Splitwise Debt Simplify", level: 3,
+    needs: ["t-lru"], next: ["cs.vending-machine"],
+    actors: [
+      { id: "E", icon: "server", label: "Expense DB", x: 100, y: 155, state: "LEDGER" },
+      { id: "G", icon: "graph", label: "Net Balances", x: 400, y: 155, state: "SUM=0" },
+      { id: "H", icon: "check", label: "Min-Cash Heap", x: 700, y: 155, state: "SETTLE" }
+    ],
+    steps: [
+      { n: 1, from: "E", to: "G", kind: "request", packet: { label: "SPLIT", fields: [{ n: "EQUAL%", c: "data" }] }, how: "Compute net owed balance per friend", why: "Strategy handles equal, exact, percent", set: { G: "NETTED" } },
+      { n: 2, from: "G", to: "H", kind: "request", packet: { label: "HEAP", fields: [{ n: "+MAX", c: "ack" }, { n: "-MIN", c: "err" }] }, how: "Match biggest debtor to biggest creditor", why: "Greedy cuts total settlement transfers", set: { H: "SIMPLIFIED" } },
+      { n: 3, at: "H", kind: "response", packet: { label: "SETTLE", fields: [{ n: "ACID", c: "ack" }] }, how: "Zero out balances inside ACID ledger", why: "Always invariant: sum of nets is 0", set: { H: "SETTLED" } }
+    ],
+    whatIf: [{ id: "round", label: "Penny rounding remainder" }],
+    quiz: [{ type: "predict", prompt: "Invariant of net balances across any Splitwise group?", options: ["Sum always equals 0", "Always positive", "Equals member count"], answer: 0 }],
+    eli5: { actors: { E: "Receipts", G: "Tally", H: "Match" }, hows: ["Total what each friend owes overall", "Pair biggest borrower with biggest lender", "Finish trip with fewest bank transfers"] }
+  });
+
+  // 10. Vending Machine (User / Operator / Admin)
+  mk({
+    id: "cs.vending-machine", branch: "lld/lld-problems", title: "Vending Machine (3 Roles)", level: 3,
+    needs: ["cs.splitwise"], next: ["cs.atm-system"],
+    actors: [
+      { id: "U", icon: "client", label: "User (30s)", x: 100, y: 155, state: "MULTI" },
+      { id: "O", icon: "switch", label: "Operator", x: 400, y: 155, state: "STOCK" },
+      { id: "A", icon: "analytics_db", label: "Admin Fleet", x: 700, y: 155, state: "PRICE" }
+    ],
+    steps: [
+      { n: 1, at: "U", kind: "request", packet: { label: "BUY/VIEW", fields: [{ n: "CART", c: "data" }, { n: "30s TMR", c: "crc" }] }, how: "Window-shop or buy multi items w/ 30s", why: "State machine guards coin/dispense edge", set: { U: "DISPENSED" } },
+      { n: 2, from: "U", to: "O", kind: "failure", packet: { label: "LOW/EXP", fields: [{ n: "ALERT", c: "err" }] }, how: "Notify operator on empty or expired item", why: "Operator restocks and flags expired lots", set: { O: "RESTOCKED" } },
+      { n: 3, from: "A", to: "O", kind: "response", packet: { label: "SYNC", fields: [{ n: "PRICE", c: "ack" }, { n: "REPORT", c: "data" }] }, how: "Admin syncs prices & pulls monthly sales", why: "Observer pushes price updates across fleet", set: { A: "ANALYTICS" } }
+    ],
+    whatIf: [{ id: "noChange", label: "Out of change / jam" }],
+    quiz: [{ type: "predict", prompt: "Best pattern for Admin pushing price changes to N machines?", options: ["Observer / Pub-Sub", "Singleton", "Bridge"], answer: 0 }],
+    eli5: { actors: { U: "Buyer", O: "Refiller", A: "Owner" }, hows: ["Browse prices or drop coins to buy", "Get alert when snacks empty or expired", "Set new price across all owned machines"] }
+  });
+
+  // 11. ATM Machine at Scale
+  mk({
+    id: "cs.atm-system", branch: "lld/lld-problems", title: "ATM System at Scale", level: 3,
+    needs: ["cs.vending-machine"], next: ["cs.concurrent-hashmap"],
+    actors: [
+      { id: "A", icon: "client", label: "ATM Kiosk", x: 100, y: 155, state: "PIN/EMV" },
+      { id: "B", icon: "shield", label: "Bank Ledger", x: 400, y: 155, state: "ACID" },
+      { id: "C", icon: "lock", label: "Cash Dispenser", x: 700, y: 155, state: "ACK" }
+    ],
+    steps: [
+      { n: 1, from: "A", to: "B", kind: "request", packet: { label: "DEBIT", fields: [{ n: "EMV", c: "crc" }, { n: "IDEMP", c: "ctl" }] }, how: "Verify EMV/PIN, send idempotent debit", why: "Network retry never double-debits", set: { B: "DEBITED" } },
+      { n: 2, from: "B", to: "C", kind: "request", packet: { label: "DISPENSE", fields: [{ n: "NOTES", c: "data" }] }, how: "Trigger dispenser only after DB commit", why: "Zero cash out without balance hold", set: { C: "COUNTING" } },
+      { n: 3, from: "C", to: "B", kind: "failure", drop: true, packet: { label: "JAM?", fields: [{ n: "REVERSE", c: "err" }] }, how: "Hardware jam triggers auto reversal txn", why: "Reconciliation job catches edge splits", set: { B: "REVERSED" } }
+    ],
+    whatIf: [{ id: "cashJam", label: "Cash dispenser jam" }],
+    quiz: [{ type: "predict", prompt: "If ATM crashes after debit but before dispensing cash?", options: ["Auto-reversal + reconciliation", "Keep money", "Delete account"], answer: 0 }],
+    eli5: { actors: { A: "ATM", B: "Bank Vault", C: "Cash Slot" }, hows: ["Hold money in bank before opening slot", "Count exact bills cleanly", "Refund hold immediately if bills jam"] }
+  });
+
+  // 12. Concurrent HashMap
+  mk({
+    id: "cs.concurrent-hashmap", branch: "lld/lld-problems", title: "Concurrent HashMap", level: 4,
+    needs: ["cs.atm-system"], next: ["t-sched"],
+    actors: [
+      { id: "R", icon: "thread", label: "Readers", x: 100, y: 155, state: "LOCKFREE" },
+      { id: "W", icon: "lock", label: "Bin Lock", x: 400, y: 155, state: "STRIPED" },
+      { id: "M", icon: "ram", label: "Bucket Table", x: 700, y: 155, state: "CAS" }
+    ],
+    steps: [
+      { n: 1, from: "R", to: "M", kind: "request", packet: { label: "GET(k)", fields: [{ n: "VOLAT", c: "ack" }] }, how: "Readers read volatile nodes lock-free", why: "Massively faster than global Hashtable lock", set: { R: "PARALLEL" } },
+      { n: 2, from: "W", to: "M", kind: "request", packet: { label: "PUT(k,v)", fields: [{ n: "CAS", c: "ctl" }, { n: "BIN-LCK", c: "crc" }] }, how: "Empty bin uses CAS; collision locks bin", why: "Other buckets accept writes concurrently", set: { W: "FINE LOCK" } },
+      { n: 3, at: "M", kind: "response", packet: { label: "RESIZE", fields: [{ n: "TREEIFY", c: "data" }] }, how: "Long chain turns RB-tree; migrate bins", why: "Guarantees O(log n) worst-case lookup", set: { M: "RESIZED" } }
+    ],
+    whatIf: [{ id: "hashFlood", label: "Hash collision attack" }],
+    quiz: [{ type: "predict", prompt: "Why does Java ConcurrentHashMap convert long chains to trees?", options: ["O(log n) worst-case vs O(n)", "Save memory", "Skip hashing"], answer: 0 }],
+    eli5: { actors: { R: "Readers", W: "Writers", M: "Lockers" }, hows: ["Read clear locker labels without lock", "Lock only one drawer while updating", "Add bigger cabinet when drawers fill"] }
+  });
+
+  root.LESSONS = LESSONS;
+})(typeof window !== "undefined" ? window : globalThis);
+
+
 // === atlas/grill.js ===
 (function (root) {
   var GRILL_BANK = {
@@ -12908,7 +13225,7 @@ function updateNodeOption(componentKey, selectedOption) {
         '<div class="atlas-start-steps">' +
           '<span class="atlas-start-step"><span class="atlas-step-num">1</span> <b>Trace Internet→AWS</b> (Browser → DNS → S3)</span>' +
           '<span class="atlas-start-step"><span class="atlas-step-num">2</span> <b>Pick the right DB</b> (Redis, Postgres, Mongo, Dynamo)</span>' +
-          '<span class="atlas-start-step"><span class="atlas-step-num">3</span> <b>Use Grill &amp; Quiz</b> to master all 84 lessons</span>' +
+          '<span class="atlas-start-step"><span class="atlas-step-num">3</span> <b>Use Grill &amp; Quiz</b> to master all 97 lessons</span>' +
         '</div>' +
         '<button type="button" class="atlas-start-cta" id="atlasStartBtn">Start Step 1 →</button>' +
       '</div>' +
@@ -12926,6 +13243,7 @@ function updateNodeOption(componentKey, selectedOption) {
           '<button type="button" class="atlas-pill-btn" data-open-lesson="aws.internet.full-stack">AWS Flow</button>' +
           '<button type="button" class="atlas-pill-btn" data-open-lesson="aws.s3.buckets">S3</button>' +
           '<button type="button" class="atlas-pill-btn" data-open-lesson="db.guide.which-db">Which DB</button>' +
+          '<button type="button" class="atlas-pill-btn" data-open-lesson="cs.pattern-map">70 Problems</button>' +
         '</span>' +
       '</div>' +
       '<div class="atlas-map-stage" id="atlasMapStage">' +
@@ -14074,6 +14392,24 @@ function updateNodeOption(componentKey, selectedOption) {
         '</div>' +
         '<div style="font-size:11.5px;color:#cbd5e1;">Stuffed zeros inserted: <b>' + bs.insertedAt.length + '</b></div>';
       document.getElementById("wBsRaw").onchange = function () { state.worked.raw = this.value; renderStatePanel(lesson, derived); };
+      return;
+    }
+
+    if (type === "patterns") {
+      titleEl.textContent = "70 Problems → 8 Patterns";
+      var pmap = window.PATTERN_MAP_70 || [];
+      bodyEl.innerHTML = pmap.map(function (p) {
+        return '<div class="worked-box" style="border-color:' + p.color + ';gap:4px;">' +
+          '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">' +
+            '<strong style="color:' + p.color + ';font-size:12.5px;">' + esc(p.pattern) + '</strong>' +
+            '<button type="button" class="atlas-pill-btn" data-pjump="' + esc(p.jump) + '" style="font-size:10.5px;padding:2px 8px;">Open →</button>' +
+          '</div>' +
+          '<div style="font-size:11px;color:#cbd5e1;line-height:1.4;">' + esc(p.problems) + '</div>' +
+        '</div>';
+      }).join("");
+      bodyEl.querySelectorAll("[data-pjump]").forEach(function (b) {
+        b.onclick = function () { openLesson(b.dataset.pjump); };
+      });
       return;
     }
 
