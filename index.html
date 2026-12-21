@@ -3012,6 +3012,35 @@
   .story-grid, .story-deeper-grid { grid-template-columns: 1fr; }
 }
 
+/* Side Plain-English Component Meanings Box (always visible per step) */
+.step-terms-box {
+  background: rgba(5, 24, 33, 0.94);
+  border: 1px solid rgba(251, 191, 36, 0.35);
+  border-radius: 10px;
+  padding: 9px 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.step-terms-head {
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: #fbbf24;
+}
+.step-term-row {
+  font-size: 12px;
+  line-height: 1.4;
+  color: #e2f8f5;
+  padding-left: 8px;
+  border-left: 2.5px solid #2dd4bf;
+}
+.step-term-row b {
+  color: #fef08a;
+  font-weight: 800;
+}
+
 /* Mobile 390px Vertical Stack */
 @media (max-width: 820px) {
   .lesson-main {
@@ -13310,8 +13339,147 @@ function updateNodeOption(componentKey, selectedOption) {
     ISN: "Random starting counter picked when a TCP connection opens.",
     RTO: "Timer that triggers a resend if no reply arrives in time.",
     BDP: "How much data can be 'in flight' inside a network pipe at once.",
-    EMI: "Electrical interference that can scramble signals on copper wire."
+    EMI: "Electrical interference that can scramble signals on copper wire.",
+    HTTP: "The basic language browsers use to ask websites for pages and data.",
+    HTTPS: "HTTP wrapped inside a security padlock (TLS) so data stays private.",
+    SQL: "Standard query language used to read and update table databases.",
+    JSON: "Readable text format (key: value) apps use to send structured data.",
+    RAM: "Ultra-fast temporary memory — wiped if power turns off.",
+    SSD: "Fast permanent flash storage drive — keeps data after restart.",
+    CPU: "The brain chip that runs your program instructions.",
+    GPU: "Parallel math chip used to train and run AI models fast.",
+    EKS: "AWS-managed Kubernetes for running many container apps together.",
+    ECS: "AWS's simpler service for running Docker containers.",
+    EC2: "A rented virtual computer (server) running in AWS.",
+    RDS: "AWS-managed SQL database (handles backups and patching for you).",
+    Lambda: "Run small pieces of code only when needed — pay per millisecond.",
+    CloudFront: "AWS's worldwide cache (CDN) that serves files fast near users.",
+    "Route 53": "AWS's DNS phonebook that turns your domain name into an IP.",
+    Redis: "Ultra-fast in-memory store used for caching, sessions, and counters.",
+    Postgres: "Reliable SQL database great for orders, money, users, and joins.",
+    MongoDB: "Flexible document database that stores nested JSON records.",
+    Mongo: "Flexible document database that stores nested JSON records.",
+    DynamoDB: "AWS serverless key-value database built for massive predictable scale.",
+    Dynamo: "AWS serverless key-value database built for massive predictable scale.",
+    Cassandra: "Distributed database built for huge write speeds across regions.",
+    OpenSearch: "AWS search engine for fast full-text, typo, and log searches.",
+    Kafka: "High-speed event log that lets apps publish and replay messages.",
+    DAX: "In-memory cache sitting in front of DynamoDB for microsecond reads.",
+    IGW: "Internet Gateway: the front door letting a VPC talk to the internet.",
+    VPCE: "Private tunnel inside AWS connecting your servers straight to S3.",
+    OTel: "OpenTelemetry: standard tool to collect logs, metrics, and traces.",
+    SIGV4: "AWS's cryptographic signature proving a request is authorized.",
+    SSE: "Server-Sent Events: one-way live push stream from server to browser.",
+    WS: "WebSocket: two-way always-open connection for live chat and updates.",
+    OLTP: "Everyday fast transactions (like placing an order or paying).",
+    OLAP: "Heavy analytics queries scanning millions of rows for charts.",
+    EXPLAIN: "Database command showing how a query plans to find your rows.",
+    BM25: "Classic keyword-ranking score used by search engines.",
+    LLM: "Large Language Model: AI that reads text and writes answers.",
+    ABR: "Adaptive Bitrate: switches video quality smoothly as Wi-Fi changes.",
+    HLS: "Video streaming format that splits movies into short playable chunks.",
+    DASH: "Open video streaming format using short adaptive-quality chunks.",
+    DRM: "Encryption rules that stop pirated copying of paid movies.",
+    EMV: "Secure chip inside bank cards that prevents cloning.",
+    RBAC: "Permissions given to roles (Admin, User) instead of individuals.",
+    DDoS: "Attack flooding a website with fake traffic from many bots.",
+    MITM: "Attacker secretly eavesdropping or editing messages in the middle.",
+    SQLi: "Hacker trick putting malicious SQL inside a form input.",
+    XSS: "Hacker trick injecting bad script code into someone's browser.",
+    DMZ: "Buffer zone holding public web servers away from private databases.",
+    ACL: "Simple allow/deny list checking IP addresses and ports.",
+    OIDC: "Login standard letting apps verify who you are safely.",
+    STS: "AWS service handing out short-lived temporary security badges.",
+    DEK: "Data key that actually encrypts a file or database row.",
+    CMK: "Master key inside KMS that locks and protects data keys.",
+    CAM: "Fast table inside a switch remembering which MAC is on which port.",
+    VLAN: "Splits one physical switch into separate virtual networks.",
+    MTU: "Biggest packet size a single network link can carry at once.",
+    LSA: "Message a router floods to describe its directly connected links.",
+    LSDB: "Shared map of the whole network built by OSPF routers.",
+    FIB: "Hardware forwarding table routers check to push packets fast.",
+    RST: "Abrupt TCP packet that resets/kills a broken connection immediately.",
+    ISN: "Random starting number chosen when a TCP connection opens.",
+    CWND: "Congestion window: how many unacked bytes TCP dares send at once.",
+    SSTH: "Slow-start threshold where TCP switches from doubling to steady growth.",
+    AIMD: "TCP fairness rule: grow slowly, cut in half on packet loss.",
+    GBN: "Go-Back-N: resends the lost frame and every frame after it.",
+    SR: "Selective Repeat: buffers good frames, resends only the lost one.",
+    XOR: "Bit operation: outputs 1 when bits differ, 0 when they match.",
+    FCS: "Frame Check Sequence: error-check trailer at the end of a frame.",
+    HDLC: "Classic framing protocol that marks packet edges with 01111110.",
+    RTS: "Wi-Fi 'Request To Send' — asks for quiet air before transmitting.",
+    CTS: "Wi-Fi 'Clear To Send' — grants quiet air to avoid collisions.",
+    NAV: "Timer telling nearby Wi-Fi devices how long to stay quiet.",
+    NRZ: "Simple signal encoding where 1 is high voltage and 0 is low.",
+    AMI: "Encoding that alternates +V and -V for 1s to keep average voltage 0.",
+    UTP: "Standard twisted copper Ethernet cable used in homes and offices.",
+    SMF: "Single-mode fiber: laser cable built for very long distances.",
+    MMF: "Multi-mode fiber: LED cable built for shorter data-center runs.",
+    PCB: "Process Control Block: OS folder tracking one running program.",
+    IPC: "Ways separate programs safely pass messages or share memory.",
+    OOM: "Out Of Memory: OS kills a program when RAM completely runs out.",
+    PFN: "Physical Frame Number: real slot index in RAM hardware.",
+    FIFO: "First-In, First-Out: oldest item gets removed first.",
+    OPT: "Theoretical best page replacement — drops item needed farthest ahead.",
+    LSM: "Write-optimized storage tree (fast append, merge later in background).",
+    "2PL": "Two-Phase Locking: gather locks first, release all at commit.",
+    "2PC": "Two-Phase Commit: all nodes vote yes before anyone commits.",
+    CAP: "During a network split, a system must pick Consistency or Availability.",
+    ISR: "In-Sync Replicas: Kafka copies fully caught up with the leader.",
+    PG: "Short for PostgreSQL, a reliable relational SQL database.",
+    KV: "Key-Value: stores data like a giant dictionary (id → value).",
+    LB: "Load Balancer: spreads incoming requests evenly across servers.",
+    DB: "Database: structured place where an app permanently saves data.",
+    OS: "Operating System: software (Linux/Windows) managing CPU, RAM & disk.",
+    QPS: "Queries Per Second: how many requests hit your system every second.",
+    DAU: "Daily Active Users: unique people using the app each day.",
+    SLA: "Contracted uptime promise (e.g. 99.9%) with penalties if broken.",
+    SLO: "Internal reliability target team aims to beat every month.",
+    CDC: "Change Data Capture: streams live DB edits to search or analytics.",
+    ETL: "Extract, Transform, Load: moves and cleans raw data for reporting.",
+    DAG: "Directed Acyclic Graph: step-by-step job pipeline with no loops.",
+    OT: "Operational Transform: merges simultaneous edits in Google Docs.",
+    FSM: "Finite State Machine: fixed set of states and valid transitions.",
+    UML: "Standard boxes-and-arrows diagrams for planning OOP classes.",
+    SRP: "Single Responsibility: a class should have only one job to change for.",
+    ISP: "Interface Segregation: keep interfaces small and focused.",
+    DIP: "Dependency Inversion: depend on abstractions, not concrete classes.",
+    LSP: "Liskov Substitution: subtypes must work cleanly wherever parent is used."
   };
+
+  function extractStepTerms(lesson, step) {
+    if (!lesson || !step) return [];
+    var parts = [
+      lesson.title || "",
+      step.how || "",
+      step.why || "",
+      (step.packet && step.packet.label) || ""
+    ];
+    if (step.packet && step.packet.fields) {
+      step.packet.fields.forEach(function (f) { parts.push(f.n || ""); });
+    }
+    (lesson.actors || []).forEach(function (a) {
+      if (a.id === step.from || a.id === step.to || a.id === step.at) {
+        parts.push(a.label || "");
+      }
+    });
+    var hay = " " + parts.join(" ") + " ";
+    var keys = Object.keys(TERM_TIPS).sort(function (a, b) { return b.length - a.length; });
+    var found = [];
+    var seen = {};
+    for (var i = 0; i < keys.length && found.length < 6; i++) {
+      var k = keys[i];
+      if (seen[k]) continue;
+      var escK = k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      var re = new RegExp("(^|[^A-Za-z0-9])" + escK + "($|[^A-Za-z0-9])", "i");
+      if (re.test(hay)) {
+        seen[k] = true;
+        found.push({ term: k, meaning: TERM_TIPS[k] });
+      }
+    }
+    return found;
+  }
 
   var SUBTITLE_MAP = {
     "cn.net.arp-dhcp": "How your laptop gets an IP address and finds your home router on Wi-Fi.",
@@ -13366,6 +13534,7 @@ function updateNodeOption(componentKey, selectedOption) {
   root.GO_DEEPER_GROUPS = GO_DEEPER_GROUPS;
   root.TERM_TIPS = TERM_TIPS;
   root.getSimpleSubtitle = getSimpleSubtitle;
+  root.extractStepTerms = extractStepTerms;
 })(typeof window !== "undefined" ? window : globalThis);
 
 
@@ -14005,6 +14174,22 @@ function updateNodeOption(componentKey, selectedOption) {
     });
   }
 
+  function appendStepTerms(bodyEl, lesson, step) {
+    if (!bodyEl || typeof window.extractStepTerms !== "function") return;
+    var old = bodyEl.querySelector(".step-terms-box");
+    if (old) old.remove();
+    var terms = window.extractStepTerms(lesson, step);
+    if (!terms || !terms.length) return;
+    var box = document.createElement("div");
+    box.className = "step-terms-box";
+    box.innerHTML =
+      '<div class="step-terms-head">What These Words Mean</div>' +
+      terms.map(function (t) {
+        return '<div class="step-term-row"><b>' + esc(t.term) + ':</b> ' + esc(t.meaning) + '</div>';
+      }).join("");
+    bodyEl.appendChild(box);
+  }
+
   // ---------------------------------------------------------------------------
   // Level 1: Radial / Tree Mindmap Renderer
   // ---------------------------------------------------------------------------
@@ -14342,6 +14527,7 @@ function updateNodeOption(componentKey, selectedOption) {
 
     // Render Right State Panel (dispatched by type)
     renderStatePanel(lesson, derived);
+    appendStepTerms(document.getElementById("statePanelBody"), lesson, st);
 
     // Scrub dots + range
     var dots = document.getElementById("lessonScrubDots");
