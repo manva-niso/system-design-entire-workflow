@@ -2855,6 +2855,163 @@
 }
 .atlas-start-cta:hover { background: #5eead4; }
 
+/* Calm Connected 6-Step Story Home Screen */
+.story-home {
+  flex: 1;
+  overflow-y: auto;
+  padding: 26px 24px 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  max-width: 1180px;
+  width: 100%;
+  margin: 0 auto;
+}
+.story-hero {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;
+}
+.story-hero h1 {
+  font-size: 26px;
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: -0.3px;
+}
+.story-hero p {
+  font-size: 14.5px;
+  color: #99f6e4;
+  max-width: 680px;
+  line-height: 1.5;
+}
+.story-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.story-card {
+  background: rgba(7, 38, 49, 0.94);
+  border: 1.5px solid rgba(45, 212, 191, 0.35);
+  border-radius: 14px;
+  padding: 16px;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+  color: #f0fdfa;
+}
+.story-card:hover {
+  transform: translateY(-2px);
+  border-color: #22d3ee;
+  background: rgba(10, 50, 64, 0.98);
+}
+.story-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.story-card-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: #2dd4bf;
+}
+.story-card-title {
+  font-size: 16px;
+  font-weight: 800;
+  color: #ffffff;
+}
+.story-card-simple {
+  font-size: 13px;
+  color: #e2f8f5;
+  line-height: 1.45;
+}
+.story-card-analogy {
+  font-size: 12px;
+  color: #fde68a;
+  line-height: 1.4;
+}
+.story-deeper-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+.deeper-card {
+  background: rgba(5, 28, 37, 0.92);
+  border: 1px solid rgba(45, 212, 191, 0.24);
+  border-top-width: 3px;
+  border-radius: 12px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.deeper-card h3 { font-size: 13.5px; font-weight: 800; }
+.deeper-card p { font-size: 11.5px; color: #cbd5e1; line-height: 1.4; }
+.deeper-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+
+/* Plain-English Subtitle Bar inside Every Lesson */
+.lesson-simple-sub {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 16px;
+  background: rgba(8, 42, 54, 0.94);
+  border-bottom: 1px solid rgba(45, 212, 191, 0.22);
+  font-size: 13px;
+  color: #e2f8f5;
+  flex-shrink: 0;
+}
+.lesson-simple-sub b { color: #fde68a; font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; white-space: nowrap; }
+
+/* Inline Jargon Tooltips inside HOW & WHY */
+.term-tip {
+  border-bottom: 1.5px dotted #fbbf24;
+  color: #fef08a;
+  cursor: help;
+  position: relative;
+}
+.term-tip:hover::after,
+.term-tip:focus::after {
+  content: attr(data-tip);
+  position: fixed;
+  bottom: 72px;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: 360px;
+  width: max-content;
+  background: #041922;
+  color: #f0fdfa;
+  border: 1.5px solid #fbbf24;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.4;
+  z-index: 320;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.7);
+  pointer-events: none;
+}
+
+@media (max-width: 960px) {
+  .story-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .story-deeper-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .story-home { padding: 14px; gap: 16px; }
+  .story-hero h1 { font-size: 20px; }
+  .story-grid, .story-deeper-grid { grid-template-columns: 1fr; }
+}
+
 /* Mobile 390px Vertical Stack */
 @media (max-width: 820px) {
   .lesson-main {
@@ -13025,6 +13182,193 @@ function updateNodeOption(componentKey, selectedOption) {
 })(typeof window !== "undefined" ? window : globalThis);
 
 
+// === atlas/simple_guide.js ===
+(function (root) {
+  var SIMPLE_STORY = [
+    {
+      step: 1, id: "cn.net.arp-dhcp", icon: "switch", title: "Join Wi-Fi (ARP & DHCP)",
+      simple: "Your laptop gets its own address and finds the home router door.",
+      analogy: "Like getting a seat number and asking where the exit is."
+    },
+    {
+      step: 2, id: "cn.app.dns-lookup", icon: "dns", title: "Find the Website (DNS)",
+      simple: "Turns a human name like google.com into a real computer IP number.",
+      analogy: "Like looking up a friend's phone number in a contacts book."
+    },
+    {
+      step: 3, id: "cn.sec.tls-handshake", icon: "lock", title: "Lock the Line (TLS 1.3)",
+      simple: "Puts a private padlock on the connection so nobody can spy.",
+      analogy: "Like agreeing on a secret code before reading a message out loud."
+    },
+    {
+      step: 4, id: "aws.internet.full-stack", icon: "cdn", title: "Enter the Cloud (AWS Flow)",
+      simple: "Your click passes a firewall, edge cache, traffic cop, and app server.",
+      analogy: "Like a store guard checking your pass before sending you to the right desk."
+    },
+    {
+      step: 5, id: "aws.s3.buckets", icon: "image_storage", title: "Store Big Files (S3 Buckets)",
+      simple: "Saves photos, videos, and PDFs directly in cheap, ultra-safe cloud lockers.",
+      analogy: "Like putting heavy boxes straight into a warehouse locker instead of your office."
+    },
+    {
+      step: 6, id: "db.guide.which-db", icon: "database", title: "Pick the Right Database",
+      simple: "Chooses Redis for speed, Postgres for money, Mongo for JSON, Dynamo for scale.",
+      analogy: "Like picking a sticky note, a bank ledger, or a file box for the exact job."
+    }
+  ];
+
+  var GO_DEEPER_GROUPS = [
+    {
+      label: "How Networks Work", color: "#38bdf8",
+      desc: "Understand packets, errors, cables, routing & TCP from scratch.",
+      items: [
+        { id: "t-osi", label: "OSI Layers" },
+        { id: "cn.dll.crc", label: "CRC Errors" },
+        { id: "cn.net.subnetting", label: "Subnetting" },
+        { id: "cn.transport.tcp-handshake", label: "TCP Handshake" }
+      ]
+    },
+    {
+      label: "Databases Explained", color: "#34d399",
+      desc: "See why apps mix Redis, Postgres, MongoDB, DynamoDB & Search.",
+      items: [
+        { id: "db.redis.cache-aside", label: "Redis Cache" },
+        { id: "db.postgres.acid-wal", label: "Postgres WAL" },
+        { id: "db.mongo.document", label: "MongoDB Docs" },
+        { id: "db.dynamo.kv-shard", label: "DynamoDB KV" }
+      ]
+    },
+    {
+      label: "System Design Patterns", color: "#fbbf24",
+      desc: "Reuse 8 simple patterns to answer 70+ famous interview problems.",
+      items: [
+        { id: "cs.pattern-map", label: "70→8 Patterns" },
+        { id: "cs.netflix-abr", label: "Netflix Video" },
+        { id: "cs.job-scheduler", label: "Job Scheduler" },
+        { id: "cs.amazon-cart", label: "Cart & Promo" }
+      ]
+    },
+    {
+      label: "OS, LLD & Code Craft", color: "#c084fc",
+      desc: "How one machine runs threads, memory, locks & clean OOP classes.",
+      items: [
+        { id: "t-thread", label: "Threads & IPC" },
+        { id: "t-paging", label: "Paging & TLB" },
+        { id: "t-solid", label: "SOLID Rules" },
+        { id: "cs.vending-machine", label: "Vending LLD" }
+      ]
+    }
+  ];
+
+  // Plain-English 1-line explanations for inline hover/tap tooltips inside HOW & WHY
+  var TERM_TIPS = {
+    DNS: "Phonebook of the internet: turns website names into IP numbers.",
+    IP: "A computer's mailing address on a network (e.g. 192.168.1.5).",
+    MAC: "Permanent hardware ID stamped on a Wi-Fi or Ethernet card.",
+    TCP: "Reliable delivery protocol — checks order and resends lost pieces.",
+    UDP: "Fast send-and-forget protocol — great for video calls & DNS.",
+    TLS: "Security layer that encrypts website traffic (the https padlock).",
+    QUIC: "Modern fast transport over UDP used by HTTP/3.",
+    RTT: "Round-Trip Time: how long a signal takes to go there and back.",
+    TTL: "Time To Live: how long a saved copy stays valid before expiring.",
+    ACK: "A short 'Got it!' confirmation message sent back.",
+    SYN: "The 'Can we start talking?' opening packet in TCP.",
+    FIN: "The 'I am done talking' closing packet in TCP.",
+    CRC: "A quick math fingerprint that spots flipped or broken bits.",
+    ARQ: "Rules for resending lost packets automatically.",
+    NAT: "Lets many private home devices share one public internet IP.",
+    VPC: "Your own private, walled-off network inside AWS.",
+    ALB: "Load balancer that spreads incoming web traffic across servers.",
+    CDN: "Copies of your files stored close to users worldwide for speed.",
+    WAF: "Web firewall that blocks bots, hackers, and bad inputs.",
+    S3: "AWS cloud storage buckets for photos, videos, backups & big files.",
+    IAM: "AWS permissions — decides which user or server can touch what.",
+    KMS: "AWS service that stores and protects encryption keys.",
+    SQS: "A safe waiting line (queue) for background tasks in AWS.",
+    SNS: "Broadcast service that pushes one event to many subscribers.",
+    MSK: "AWS-managed Kafka for high-volume event streams you can replay.",
+    WAL: "Write-Ahead Log: writes changes to a diary first so crashes lose nothing.",
+    ACID: "Database safety promise: transfers finish completely or not at all.",
+    MVCC: "Keeps old row versions so readers never block writers.",
+    RAG: "Searches your real documents first, then feeds them to an AI.",
+    HNSW: "Fast graph index for finding similar AI vector embeddings.",
+    API: "A clean menu of URLs apps use to ask servers for data.",
+    JWT: "A signed digital ID card proving who you are.",
+    PKCE: "Extra one-time lock protecting mobile/web logins from theft.",
+    CRDT: "Data math that merges two people's edits with zero conflicts.",
+    LRU: "Cache rule that drops whichever item was least recently used.",
+    TLB: "Tiny super-fast CPU cache of recent memory address lookups.",
+    CAS: "Atomic 'swap only if unchanged' CPU instruction — no heavy lock.",
+    H3: "Hexagon grid map used by Uber/Zomato to find nearby drivers fast.",
+    BGP: "How huge internet providers agree on routes across the globe.",
+    OSPF: "Fast shortest-path routing used inside one company network.",
+    STP: "Turns off extra switch cables so networks don't loop forever.",
+    ARP: "Asks the local room 'Who has this IP? Tell me your MAC.'",
+    DHCP: "Automatically hands out IPs when devices join Wi-Fi.",
+    OAC: "Keeps an S3 bucket private so only CloudFront can read it.",
+    DLQ: "Dead-Letter Queue: side box where repeatedly failing jobs land.",
+    ISN: "Random starting counter picked when a TCP connection opens.",
+    RTO: "Timer that triggers a resend if no reply arrives in time.",
+    BDP: "How much data can be 'in flight' inside a network pipe at once.",
+    EMI: "Electrical interference that can scramble signals on copper wire."
+  };
+
+  var SUBTITLE_MAP = {
+    "cn.net.arp-dhcp": "How your laptop gets an IP address and finds your home router on Wi-Fi.",
+    "cn.app.dns-lookup": "How typing a name like google.com finds the real server IP via Route 53.",
+    "cn.sec.tls-handshake": "How your browser verifies the server and locks the line with HTTPS.",
+    "aws.internet.full-stack": "The full journey of one click through CDN, firewall, servers, DBs & S3.",
+    "aws.s3.buckets": "How apps upload files straight to S3 lockers safely and cut storage cost.",
+    "aws.vpc.topology": "How AWS separates public front doors from private apps and locked databases.",
+    "aws.compute.eks-lambda": "When to pick EC2 virtual machines, EKS containers, or Lambda functions.",
+    "aws.messaging.sqs-sns-msk": "When to push (SNS), queue background jobs (SQS), or replay logs (Kafka).",
+    "aws.security.iam-kms": "How servers access AWS safely using temporary badges and key encryption.",
+    "db.guide.which-db": "Plain guide to picking Redis, Postgres, Mongo, Dynamo, Search, or S3.",
+    "db.redis.cache-aside": "How apps keep hot answers in ultra-fast memory to spare the database.",
+    "db.postgres.acid-wal": "How SQL databases keep money and orders safe even if power cuts out.",
+    "db.mongo.document": "How document databases store flexible JSON without rigid table joins.",
+    "db.dynamo.kv-shard": "How key-value databases split huge traffic evenly across many servers.",
+    "db.search.elastic-vector": "How apps combine exact keyword search with AI meaning-based recall.",
+    "cn.dll.crc": "How a quick math remainder catches flipped bits before accepting data.",
+    "cn.dll.bit-stuffing": "How framing adds a spacer 0 so data never mimics a boundary flag.",
+    "cn.dll.stop-and-wait": "Send one piece, wait for a reply, resend if the timer runs out.",
+    "cn.dll.gbn-vs-sr": "Compare resending the whole window vs resending only the lost piece.",
+    "cn.net.subnetting": "How borrowing bits splits one big IP block into smaller tidy networks.",
+    "cn.net.distance-vector": "How routers swap neighbor distance lists to learn the shortest path.",
+    "cn.transport.tcp-handshake": "The 3-step 'Can we talk?' greeting that opens every reliable TCP link.",
+    "cn.app.http-versions": "Why the web got faster moving from HTTP/1.1 to HTTP/2 and HTTP/3.",
+    "cn.net.nat-pat": "How your home router lets many devices share a single public IP.",
+    "cs.pattern-map": "How 70+ famous interview prompts boil down to just 8 simple patterns.",
+    "cs.job-scheduler": "How systems run cron jobs reliably even when workers crash mid-run.",
+    "cs.google-docs": "How two people type in the same document without overwriting each other.",
+    "cs.dropbox": "How cloud drives upload only changed 4MB file pieces instead of whole files.",
+    "cs.like-counter": "How YouTube counts millions of likes per second without locking one row.",
+    "cs.amazon-cart": "How shopping carts stay fast and coupons never get over-redeemed.",
+    "cs.zomato-delivery": "How food apps match nearby riders timed to when the kitchen finishes.",
+    "cs.rate-limiter": "How APIs stop bots and traffic spikes using shared Redis token buckets.",
+    "cs.netflix-abr": "How video switches smoothly between 4K and 720p as your Wi-Fi changes.",
+    "cs.splitwise": "How group expense apps simplify debts into the fewest bank transfers.",
+    "cs.vending-machine": "Clean OOP design handling buyers, operators, and fleet admins together.",
+    "cs.atm-system": "How ATMs hold balances safely and refund automatically if cash jams.",
+    "cs.concurrent-hashmap": "How many threads read and write one map safely without freezing everything."
+  };
+
+  function getSimpleSubtitle(lesson) {
+    if (!lesson) return "";
+    if (lesson.simple) return lesson.simple;
+    if (SUBTITLE_MAP[lesson.id]) return SUBTITLE_MAP[lesson.id];
+    var firstWhy = lesson.steps && lesson.steps[0] && lesson.steps[0].why;
+    if (firstWhy) return "Why it matters: " + firstWhy + ".";
+    return "Step-by-step visual walkthrough of how this works.";
+  }
+
+  root.SIMPLE_STORY = SIMPLE_STORY;
+  root.GO_DEEPER_GROUPS = GO_DEEPER_GROUPS;
+  root.TERM_TIPS = TERM_TIPS;
+  root.getSimpleSubtitle = getSimpleSubtitle;
+})(typeof window !== "undefined" ? window : globalThis);
+
+
 // === atlas/grill.js ===
 (function (root) {
   var GRILL_BANK = {
@@ -13110,7 +13454,8 @@ function updateNodeOption(componentKey, selectedOption) {
     stepIdx: 0,
     whatIf: {},
     worked: {},
-    eli5: false,
+    eli5: true,
+    atlasView: "story", // story | map
     speed: 1,
     playing: false,
     playTimer: null,
@@ -13211,7 +13556,8 @@ function updateNodeOption(componentKey, selectedOption) {
             '<input id="atlasSearchInput" class="atlas-search-input" type="search" placeholder="Jump to topic (/)" aria-label="Jump to topic" autocomplete="off">' +
             '<div id="atlasSearchDrop" class="atlas-search-dropdown"></div>' +
           '</div>' +
-          '<button type="button" class="atlas-pill-btn" id="atlasEli5Btn" aria-pressed="false">ELI5</button>' +
+          '<button type="button" class="atlas-pill-btn active" id="atlasViewToggleBtn">Full Map (114)</button>' +
+          '<button type="button" class="atlas-pill-btn active" id="atlasEli5Btn" aria-pressed="true">ELI5</button>' +
           '<button type="button" class="atlas-pill-btn" id="atlasLegendBtn" aria-expanded="false">Legend</button>' +
           '<button type="button" class="atlas-pill-btn" id="atlasSpeedBtn" style="display:none;">1×</button>' +
           '<button type="button" class="atlas-pill-btn" id="atlasGrillBtn" style="display:none;">Grill</button>' +
@@ -13246,6 +13592,9 @@ function updateNodeOption(componentKey, selectedOption) {
           '<button type="button" class="atlas-pill-btn" data-open-lesson="cs.pattern-map">70 Problems</button>' +
         '</span>' +
       '</div>' +
+      '<!-- Calm Connected 6-Step Story Home Screen -->' +
+      '<div class="story-home" id="storyHome"></div>' +
+
       '<div class="atlas-map-stage" id="atlasMapStage">' +
         '<svg id="atlasSvg" viewBox="-580 -360 1160 720" xmlns="http://www.w3.org/2000/svg"></svg>' +
         '<div class="atlas-map-hud">Click branch to expand · Click glowing topic to open lesson · Scroll to zoom</div>' +
@@ -13254,6 +13603,7 @@ function updateNodeOption(componentKey, selectedOption) {
 
       '<!-- Level 2: Flow Lesson View -->' +
       '<div id="lessonView">' +
+        '<div class="lesson-simple-sub" id="lessonSimpleSub"></div>' +
         '<div class="lesson-whatif-bar" id="lessonWhatIfBar"></div>' +
         '<div class="lesson-main">' +
           '<div class="lesson-stage-col">' +
@@ -13298,8 +13648,12 @@ function updateNodeOption(componentKey, selectedOption) {
 
   function bindAtlasEvents() {
     document.getElementById("atlasCloseBtn").addEventListener("click", closeAtlas);
+    document.getElementById("atlasViewToggleBtn").addEventListener("click", function () {
+      state.atlasView = state.atlasView === "story" ? "map" : "story";
+      openAtlas();
+    });
     document.getElementById("atlasStartBtn").addEventListener("click", function () {
-      openLesson("aws.internet.full-stack");
+      openLesson("cn.net.arp-dhcp");
     });
     document.getElementById("atlasEli5Btn").addEventListener("click", function () {
       state.eli5 = !state.eli5;
@@ -13346,13 +13700,14 @@ function updateNodeOption(componentKey, selectedOption) {
         var pid = pBtn.dataset.path;
         state.activePath = state.activePath === pid ? null : pid;
         if (state.activePath && window.LEARNING_PATHS[state.activePath]) {
+          state.atlasView = "map";
           // Auto-expand ancestors for path nodes
           window.LEARNING_PATHS[state.activePath].nodes.forEach(function (nid) {
             var trail = findNodePath(window.MINDMAP, nid);
             if (trail) trail.forEach(function (t) { if (t.children) state.expanded[t.id] = true; });
           });
         }
-        renderAtlas();
+        openAtlas();
         return;
       }
       var lBtn = e.target.closest("[data-open-lesson]");
@@ -13485,17 +13840,25 @@ function updateNodeOption(componentKey, selectedOption) {
     stopPlay();
     state.mode = "atlas";
     state.lessonId = null;
+    var isStory = state.atlasView === "story";
     document.getElementById("atlasOverlay").classList.add("open");
-    document.getElementById("atlasStartStrip").style.display = "flex";
+    document.getElementById("atlasStartStrip").style.display = isStory ? "none" : "flex";
     document.getElementById("atlasPathsBar").style.display = "flex";
-    document.getElementById("atlasMapStage").style.display = "block";
+    document.getElementById("storyHome").style.display = isStory ? "flex" : "none";
+    document.getElementById("atlasMapStage").style.display = isStory ? "none" : "block";
     document.getElementById("lessonView").classList.remove("open");
     document.getElementById("atlasSpeedBtn").style.display = "none";
     document.getElementById("atlasGrillBtn").style.display = "none";
     document.getElementById("atlasQuizBtn").style.display = "none";
+    var vtBtn = document.getElementById("atlasViewToggleBtn");
+    if (vtBtn) {
+      vtBtn.style.display = "inline-flex";
+      vtBtn.textContent = isStory ? "Full Map (114)" : "← Simple Story";
+    }
     setModeButtons("atlas");
     renderBreadcrumb();
-    renderAtlas();
+    if (isStory) renderStoryHome();
+    else renderAtlas();
     updateMasteryHud();
   }
 
@@ -13538,8 +13901,11 @@ function updateNodeOption(componentKey, selectedOption) {
     document.getElementById("atlasOverlay").classList.add("open");
     document.getElementById("atlasStartStrip").style.display = "none";
     document.getElementById("atlasPathsBar").style.display = "none";
+    document.getElementById("storyHome").style.display = "none";
     document.getElementById("atlasMapStage").style.display = "none";
     document.getElementById("lessonView").classList.add("open");
+    var vtBtn = document.getElementById("atlasViewToggleBtn");
+    if (vtBtn) vtBtn.style.display = "none";
     document.getElementById("atlasSpeedBtn").style.display = "inline-flex";
     document.getElementById("atlasGrillBtn").style.display = "inline-flex";
     document.getElementById("atlasQuizBtn").style.display = "inline-flex";
@@ -13568,6 +13934,75 @@ function updateNodeOption(componentKey, selectedOption) {
       '<span class="atlas-crumb-sep">›</span>' +
       '<span class="atlas-crumb-title">' + esc(lesson.title) + '</span>';
     document.getElementById("bcAtlas").onclick = openAtlas;
+  }
+
+  // ---------------------------------------------------------------------------
+  // Calm Connected 6-Step Story Home Screen (Beginner Landing)
+  // ---------------------------------------------------------------------------
+  function renderStoryHome() {
+    var box = document.getElementById("storyHome");
+    if (!box) return;
+    var story = window.SIMPLE_STORY || [];
+    var groups = window.GO_DEEPER_GROUPS || [];
+    var cards = story.map(function (it) {
+      var m = state.mastery[it.id] || 0;
+      var status = m >= 2 ? "✓ Mastered" : (m === 1 ? "◐ Seen" : "Start →");
+      return '<button type="button" class="story-card" data-sopen="' + esc(it.id) + '">' +
+        '<div class="story-card-top">' +
+          '<span class="story-card-badge"><span class="atlas-step-num">' + it.step + '</span> Step ' + it.step + ' of 6</span>' +
+          '<span style="font-size:11px;font-weight:800;color:' + (m >= 2 ? "#34d399" : "#99f6e4") + ';">' + status + '</span>' +
+        '</div>' +
+        '<div style="display:flex;align-items:center;gap:8px;">' + iconMarkup(it.icon, 22) +
+          '<span class="story-card-title">' + esc(it.title) + '</span></div>' +
+        '<div class="story-card-simple">' + esc(it.simple) + '</div>' +
+        '<div class="story-card-analogy">' + esc(it.analogy) + '</div>' +
+      '</button>';
+    }).join("");
+
+    var deeper = groups.map(function (g) {
+      return '<div class="deeper-card" style="border-top-color:' + g.color + ';">' +
+        '<h3 style="color:' + g.color + ';">' + esc(g.label) + '</h3>' +
+        '<p>' + esc(g.desc) + '</p>' +
+        '<div class="deeper-chips">' +
+          g.items.map(function (x) {
+            return '<button type="button" class="atlas-pill-btn" data-sopen="' + esc(x.id) + '" style="font-size:11px;padding:3px 8px;">' + esc(x.label) + '</button>';
+          }).join("") +
+        '</div>' +
+      '</div>';
+    }).join("");
+
+    box.innerHTML =
+      '<div class="story-hero">' +
+        '<h1>How the Internet &amp; Cloud Fit Together</h1>' +
+        '<p>Ignore the 114 topics for a minute. Click <b>Step 1 → Step 6</b> in order to understand what happens every time you tap a link — in plain English, with analogies.</p>' +
+      '</div>' +
+      '<div class="story-grid">' + cards + '</div>' +
+      '<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:4px;">' +
+        '<span style="font-size:12px;font-weight:800;letter-spacing:0.6px;text-transform:uppercase;color:#5eead4;">Once those 6 click — go deeper by topic:</span>' +
+        '<button type="button" class="atlas-pill-btn active" id="storyOpenMapBtn">Explore Full 114-Topic Map →</button>' +
+      '</div>' +
+      '<div class="story-deeper-grid">' + deeper + '</div>';
+
+    box.querySelectorAll("[data-sopen]").forEach(function (b) {
+      b.onclick = function () { openLesson(b.dataset.sopen); };
+    });
+    var om = document.getElementById("storyOpenMapBtn");
+    if (om) om.onclick = function () { state.atlasView = "map"; openAtlas(); };
+  }
+
+  function decorateTerms(rawText) {
+    var safe = esc(rawText);
+    var tips = window.TERM_TIPS || {};
+    var keys = Object.keys(tips);
+    if (!keys.length) return safe;
+    // Replace whole uppercase acronyms longest-first without breaking tags
+    keys.sort(function (a, b) { return b.length - a.length; });
+    var re = new RegExp("\\b(" + keys.map(function (k) { return k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }).join("|") + ")\\b", "g");
+    return safe.replace(re, function (match) {
+      var tip = tips[match];
+      if (!tip) return match;
+      return '<span class="term-tip" tabindex="0" data-tip="' + esc(match + ": " + tip) + '">' + match + '</span>';
+    });
   }
 
   // ---------------------------------------------------------------------------
@@ -13884,13 +14319,20 @@ function updateNodeOption(componentKey, selectedOption) {
       wiBar.style.display = "none";
     }
 
-    // HOW / WHY lanes (ELI5 aware)
+    // Plain-English subtitle right below lesson title
+    var subBar = document.getElementById("lessonSimpleSub");
+    if (subBar) {
+      var subTxt = (typeof window.getSimpleSubtitle === "function") ? window.getSimpleSubtitle(lesson) : "";
+      subBar.innerHTML = '<b>In plain words:</b> <span>' + esc(subTxt) + '</span>';
+    }
+
+    // HOW / WHY lanes (ELI5 aware + inline plain-English tooltips)
     var howText = st ? st.how : "—";
     if (state.eli5 && lesson.eli5 && lesson.eli5.hows && lesson.eli5.hows[state.stepIdx] && !Object.keys(state.whatIf).some(function (k) { return state.whatIf[k]; })) {
       howText = lesson.eli5.hows[state.stepIdx];
     }
-    document.getElementById("laneHowText").textContent = howText;
-    document.getElementById("laneWhyText").textContent = st ? st.why : "—";
+    document.getElementById("laneHowText").innerHTML = decorateTerms(howText);
+    document.getElementById("laneWhyText").innerHTML = decorateTerms(st ? st.why : "—");
 
     // Render SVG Stage
     renderLessonSVG(lesson, derived);
